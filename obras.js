@@ -3,7 +3,9 @@
 
 const CONTACTO = {
   github: "https://github.com/Vicente-Garin",
-  correo: "" // Escribe tu correo público aquí y aparecerá en el museo y en el currículum.
+  linkedin: "https://www.linkedin.com/in/vicente-garin-b93800393/",
+  correo: "vicegpereda12@gmail.com",
+  telefono: "+56 9 6641 9685"
 };
 
 const SALAS = [

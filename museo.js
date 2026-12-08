@@ -83,9 +83,12 @@ SALAS.forEach((sala) => {
   $(".salas").append(b);
 });
 
+const externo = (url, texto) => `<a class="boton" href="${url}" target="_blank" rel="noopener">${texto}</a>`;
 $(".enlaces").innerHTML =
-  `<a class="boton" href="${CONTACTO.github}" target="_blank" rel="noopener">GitHub</a>` +
-  (CONTACTO.correo ? `<a class="boton" href="mailto:${CONTACTO.correo}">Escribir un correo</a>` : "") +
+  externo(`https://wa.me/${CONTACTO.telefono.replace(/[^0-9]/g, "")}`, "WhatsApp") +
+  `<a class="boton" href="mailto:${CONTACTO.correo}">Correo</a>` +
+  externo(CONTACTO.linkedin, "LinkedIn") +
+  externo(CONTACTO.github, "GitHub") +
   `<a class="boton" href="cv.html">Ver currículum</a>`;
 
 fila.addEventListener("scroll", marcarCentro, { passive: true });

@@ -47,9 +47,12 @@
   <script>
     const enlace = (url, texto) => `<a href="${url}">${texto}</a>`;
     const corto = (url) => url.replace("https://", "");
-    document.getElementById("contacto").innerHTML +=
-      " · " + enlace(CONTACTO.github, corto(CONTACTO.github)) +
-      (CONTACTO.correo ? " · " + enlace("mailto:" + CONTACTO.correo, CONTACTO.correo) : "");
+    document.getElementById("contacto").innerHTML += "<br>" + [
+      enlace("mailto:" + CONTACTO.correo, CONTACTO.correo),
+      enlace("tel:" + CONTACTO.telefono.replace(/ /g, ""), CONTACTO.telefono),
+      enlace(CONTACTO.linkedin, "linkedin.com/in/vicente-garin-b93800393"),
+      enlace(CONTACTO.github, corto(CONTACTO.github))
+    ].join(" · ");
     document.getElementById("proyectos").innerHTML = SALAS[0].obras.map((o) =>
       `<article><h3>${o.titulo} · ${o.anio}</h3><p class="gris">${o.tipo} · ${o.tecnica}</p><p>${o.texto}</p><p class="gris">${enlace(o.repo, corto(o.repo))}</p></article>`
     ).join("");
