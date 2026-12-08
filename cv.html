@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Currículum · Vicente Garín</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body { font: 15px/1.55 "Segoe UI", system-ui, sans-serif; color: #17141a; background: #ecebe9; }
+    main { max-width: 760px; margin: 2rem auto; background: #fff; padding: 3rem; }
+    h1 { font: 400 2.4rem Georgia, serif; }
+    h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; border-bottom: 1px solid #ccc; padding-bottom: .3rem; margin: 1.8rem 0 .8rem; }
+    h3 { font-size: 1rem; margin-top: .9rem; }
+    .gris { color: #5f5b64; }
+    a { color: inherit; }
+    .acciones { max-width: 760px; margin: 1.5rem auto -1rem; display: flex; justify-content: space-between; padding: 0 .5rem; }
+    button { font: inherit; padding: .5rem 1.2rem; background: #17141a; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+    @page { margin: 16mm; }
+    @media print { body { background: #fff; font-size: 11.5pt; } main { margin: 0; padding: 0; } .acciones { display: none; } article { break-inside: avoid; } }
+    @media (max-width: 600px) { main { margin: 2rem 0 0; padding: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <div class="acciones"><a href="index.html">← Volver al museo</a><button onclick="print()">Guardar como PDF</button></div>
+  <main>
+    <h1>Vicente Garín</h1>
+    <p>Estudiante de Ingeniería Civil en Informática, tercer año</p>
+    <p class="gris" id="contacto">Chiloé, Chile</p>
+
+    <h2>Educación</h2>
+    <h3>Universidad de Los Lagos, sede Chiloé</h3>
+    <p class="gris">Ingeniería Civil en Informática · En curso (tercer año)</p>
+
+    <h2>Proyectos destacados</h2>
+    <div id="proyectos"></div>
+
+    <h2>Tecnologías usadas en proyectos</h2>
+    <p><b>Web y móvil:</b> React, React Native, Expo, Vite, Tailwind</p>
+    <p><b>Servidor y datos:</b> Node.js, Express, PostgreSQL, MongoDB, Firebase</p>
+    <p><b>Otros:</b> Python, Git y GitHub</p>
+
+    <h2>Trabajo independiente</h2>
+    <p>Landing page para una óptica y asesorías junto a compañeros de carrera.</p>
+  </main>
+
+  <script src="obras.js"></script>
+  <script>
+    const enlace = (url, texto) => `<a href="${url}">${texto}</a>`;
+    const corto = (url) => url.replace("https://", "");
+    document.getElementById("contacto").innerHTML +=
+      " · " + enlace(CONTACTO.github, corto(CONTACTO.github)) +
+      (CONTACTO.correo ? " · " + enlace("mailto:" + CONTACTO.correo, CONTACTO.correo) : "");
+    document.getElementById("proyectos").innerHTML = SALAS[0].obras.map((o) =>
+      `<article><h3>${o.titulo} · ${o.anio}</h3><p class="gris">${o.tipo} · ${o.tecnica}</p><p>${o.texto}</p><p class="gris">${enlace(o.repo, corto(o.repo))}</p></article>`
+    ).join("");
+  </script>
+</body>
+</html>

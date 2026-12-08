@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Museo de Vicente Garín</title>
+  <meta name="description" content="Portafolio de Vicente Garín, estudiante de Ingeniería Civil en Informática en Chiloé.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="museo.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="#">Vicente Garín</a>
+    <nav>
+      <a href="#sala">El museo</a>
+      <a href="cv.html">Currículum</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="entrada">
+      <h1>Bienvenido<br>al museo</h1>
+      <p>Soy Vicente Garín, estudio Ingeniería Civil en Informática en la Universidad de Los Lagos, Chiloé. Cada cuadro es un trabajo que he construido.</p>
+    </section>
+
+    <section id="sala" aria-label="Salas del museo">
+      <div class="salas" role="group" aria-label="Elegir sala"></div>
+      <p class="sala-texto"></p>
+      <div class="pared">
+        <div class="fila" tabindex="0" aria-label="Cuadros. Usa las flechas para recorrerlos."></div>
+      </div>
+      <div class="pasos">
+        <button type="button" data-paso="-1" aria-label="Cuadro anterior">←</button>
+        <button type="button" data-paso="1" aria-label="Cuadro siguiente">→</button>
+      </div>
+      <div class="piso" aria-hidden="true"><div class="banca"><i></i><i></i></div></div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <h2>Libro de visitas</h2>
+    <p>¿Tienes un proyecto, una página para tu negocio o una práctica? Conversemos.</p>
+    <div class="enlaces"></div>
+    <small>Hecho en Chiloé</small>
+  </footer>
+
+  <dialog class="ficha" aria-labelledby="ficha-titulo">
+    <button type="button" class="cerrar" aria-label="Cerrar ficha">×</button>
+    <div class="ficha-obra"></div>
+    <div class="ficha-datos">
+      <h3 id="ficha-titulo"></h3>
+      <p class="ficha-tipo"></p>
+      <p class="ficha-texto"></p>
+      <dl><dt>Año</dt><dd class="ficha-anio"></dd><dt>Técnica</dt><dd class="ficha-tecnica"></dd></dl>
+      <a class="boton ficha-repo" target="_blank" rel="noopener">Ver el código en GitHub</a>
+    </div>
+  </dialog>
+
+  <script src="obras.js"></script>
+  <script src="museo.js"></script>
+</body>
+</html>
