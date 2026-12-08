@@ -284,7 +284,7 @@ function entrar() {
     try { visto = sessionStorage.getItem("entrada"); sessionStorage.setItem("entrada", "1"); } catch {}
     if (quieto || visto || location.hash) return listo();
     document.body.insertAdjacentHTML("beforeend",
-      '<div class="puertas" aria-hidden="true"><div class="hoja"></div><div class="hoja"></div><p><b>Vicente Garín</b><span>Museo de proyectos</span></p></div>');
+      '<div class="puertas" aria-hidden="true"><div class="hoja"></div><div class="hoja"></div><p><b>Vicente Garín</b><span>Portafolio</span></p></div>');
     const puertas = $(".puertas");
     let abiertas = false;
     const abrir = () => {
