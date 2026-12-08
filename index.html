@@ -3,18 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131013">
   <title>Museo de Vicente Garín</title>
   <meta name="description" content="Portafolio de Vicente Garín, estudiante de Ingeniería Civil en Informática en Chiloé.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="museo.css">
 </head>
-<body>
+<body class="noche">
   <header class="barra">
     <a class="marca" href="#">Vicente Garín</a>
     <nav>
       <a href="#sala">El museo</a>
+      <a href="#herramientas">Herramientas</a>
       <a href="cv.html">Currículum</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -29,7 +31,7 @@
     <section id="sala" aria-label="Salas del museo">
       <div class="cabecera-sala">
         <div class="salas" role="group" aria-label="Elegir sala"></div>
-        <button type="button" class="luces" aria-pressed="false"><span class="ampolleta" aria-hidden="true"></span><span class="luces-texto">Apagar las luces</span></button>
+        <button type="button" class="luces" aria-pressed="true"><span class="ampolleta" aria-hidden="true"></span><span class="luces-texto">Encender las luces</span></button>
       </div>
       <p class="sala-texto"></p>
       <div class="pared">
@@ -41,10 +43,15 @@
       </div>
       <div class="piso" aria-hidden="true"><img class="banca" src="img/banca.svg" alt="" width="640" height="230"></div>
     </section>
+
+    <section id="herramientas" aria-labelledby="titulo-herramientas">
+      <h2 id="titulo-herramientas">Herramientas</h2>
+      <div class="vitrinas"></div>
+    </section>
   </main>
 
   <footer id="contacto">
-    <h2>Libro de visitas</h2>
+    <h2>Contacto</h2>
     <p>¿Tienes un proyecto, una página para tu negocio o una práctica? Conversemos.</p>
     <div class="enlaces"></div>
     <small>Hecho en Chiloé</small>

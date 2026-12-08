@@ -28,11 +28,14 @@ function dibujo(tipo) {
       trazos += `<rect fill="#7a3b2e" x="${100 + i * 24}" y="${150 - alto / 2}" width="10" height="${alto}" rx="5"/>`;
     });
   }
-  return `<svg class="lienzo" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e9e0c9"/>${trazos}</svg>`;
+  return `<svg class="lienzo" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e9e0c9"/>${trazos}${tipo === "qr" ? '<text x="200" y="262" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="38" font-weight="600" fill="#1f2c4d">BetaQR</text>' : ""}</svg>`;
 }
 
-function cuadro(obra) {
-  const lienzo = obra.imagen ? `<img class="lienzo" src="${obra.imagen}" alt="Captura de ${obra.titulo}">` : dibujo(obra.arte);
+// En la pared, una obra con logo lo muestra como su pintura; en la ficha se ve la captura.
+function cuadro(obra, enPared) {
+  const lienzo = enPared && obra.logo
+    ? `<span class="lienzo portada"><img src="${obra.logo}" alt="Logo de ${obra.titulo}"><b>${obra.titulo}</b></span>`
+    : obra.imagen ? `<img class="lienzo" src="${obra.imagen}" alt="Captura de ${obra.titulo}">` : dibujo(obra.arte);
   return `<span class="marco"><span class="paspartu">${lienzo}</span></span>`;
 }
 
@@ -104,7 +107,7 @@ function abrirFicha(obra, boton) {
   const desde = haciaOrigen(marco);
   origen.querySelector(".marco").style.visibility = "hidden";
   ficha.style.overflow = "visible";
-  ficha.animate([{ backgroundColor: "#fff0" }, { backgroundColor: "#fff" }], { duration: 450 });
+  ficha.animate([{ backgroundColor: "transparent", offset: 0 }], { duration: 450 });
   marco.animate([{ transformOrigin: "0 0", transform: desde }, { transformOrigin: "0 0", transform: "none" }],
     { duration: 700, easing: rebote }).finished.then(() => (ficha.style.overflow = ""));
   [...$(".ficha-datos").children].forEach((el, i) => el.animate(
@@ -133,8 +136,7 @@ function llenarSala(sala) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = `obra ${obra.forma || ""}`;
-    const logo = obra.logo ? `<img class="placa-logo" src="${obra.logo}" alt="" width="36" height="36">` : "";
-    b.innerHTML = `<span class="colgado">${cuadro(obra)}</span><span class="placa">${logo}<span><b>${obra.titulo}</b><span>${obra.tipo.split(" · ")[0]}, ${obra.anio}.</span></span></span>`;
+    b.innerHTML = `<span class="colgado">${cuadro(obra, true)}</span><span class="placa"><span><b>${obra.titulo}</b><span>${obra.tipo.split(" · ")[0]}, ${obra.anio}.</span></span></span>`;
     b.addEventListener("click", () => (i === actual ? abrirFicha(obra, b) : irA(i)));
     return b;
   }));
@@ -175,13 +177,21 @@ SALAS.forEach((sala) => {
 });
 $(".salas").insertAdjacentHTML("beforeend", '<span class="subrayado" aria-hidden="true"></span>');
 
-const externo = (url, texto) => `<a class="boton" href="${url}" target="_blank" rel="noopener">${texto}</a>`;
+// Cada logo es una máscara que se pinta con el color indicado.
+const logoDe = (nombre, color) => `<i class="logo" aria-hidden="true" style="--img: url(img/logos/${nombre}.svg)${color ? `; --color: ${color}` : ""}"></i>`;
+
+$(".vitrinas").innerHTML = HERRAMIENTAS.map(({ grupo, items }) =>
+  `<div class="vitrina"><h3>${grupo}</h3><ul>${items.map(([logo, nombre, color], n) =>
+    `<li style="--n: ${n}">${logoDe(logo, color)}<span>${nombre}</span></li>`).join("")}</ul></div>`).join("");
+
+const boton = (url, logo, texto, afuera = true) =>
+  `<a class="boton" href="${url}"${afuera ? ' target="_blank" rel="noopener"' : ""}>${logoDe(logo)}${texto}</a>`;
 $(".enlaces").innerHTML =
-  externo(`https://wa.me/${CONTACTO.telefono.replace(/[^0-9]/g, "")}`, "WhatsApp") +
-  `<a class="boton" href="mailto:${CONTACTO.correo}">Correo</a>` +
-  externo(CONTACTO.linkedin, "LinkedIn") +
-  externo(CONTACTO.github, "GitHub") +
-  `<a class="boton" href="cv.html">Ver currículum</a>`;
+  boton(`https://wa.me/${CONTACTO.telefono.replace(/[^0-9]/g, "")}`, "whatsapp", "WhatsApp") +
+  boton(`mailto:${CONTACTO.correo}`, "gmail", "Correo", false) +
+  boton(CONTACTO.linkedin, "linkedin", "LinkedIn") +
+  boton(CONTACTO.github, "github", "GitHub") +
+  boton("cv.html", "cv", "Ver currículum", false);
 
 fila.addEventListener("scroll", marcarCentro, { passive: true });
 fila.addEventListener("keydown", (e) => {
@@ -251,12 +261,14 @@ function ponerNoche(noche) {
 luces.addEventListener("click", () => {
   const noche = !document.body.classList.contains("noche");
   ponerNoche(noche);
-  try { sessionStorage.setItem("noche", noche ? "1" : ""); } catch {}
+  try { sessionStorage.setItem("noche", noche ? "1" : "0"); } catch {}
   if (quieto) return;
   // El foco parpadea un instante, como al prender una galería.
   fila.animate([{ filter: "brightness(1)" }, { filter: "brightness(.35)", offset: 0.15 }, { filter: "brightness(1.15)", offset: 0.3 }, { filter: "brightness(.55)", offset: 0.45 }, { filter: "brightness(1)" }], { duration: 700 });
 });
-try { ponerNoche(Boolean(sessionStorage.getItem("noche"))); } catch {}
+// El museo abre de noche, salvo que el visitante haya encendido las luces.
+ponerNoche(true);
+try { ponerNoche(sessionStorage.getItem("noche") !== "0"); } catch {}
 
 // En la noche, el visitante lleva una linterna que sigue al mouse.
 $("#sala").addEventListener("pointermove", (e) => {
@@ -305,5 +317,5 @@ entrar().then(() => {
       colgar();
     } else v.target.classList.add("visible");
   }), { threshold: 0.2 });
-  [fila, $(".piso"), $("footer")].forEach((el) => mirar.observe(el));
+  [fila, $(".piso"), ...document.querySelectorAll(".vitrina"), $("footer")].forEach((el) => mirar.observe(el));
 });

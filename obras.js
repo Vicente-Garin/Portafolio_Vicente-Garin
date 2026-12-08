@@ -8,6 +8,22 @@ const CONTACTO = {
   telefono: "+56 9 6641 9685"
 };
 
+// Herramientas: [logo en img/logos/, nombre, color del logo]
+const HERRAMIENTAS = [
+  { grupo: "Web y móvil", items: [
+    ["react", "React", "#1596c0"], ["react", "React Native", "#1596c0"], ["expo", "Expo", "#000020"], ["html5", "HTML5", "#e34f26"],
+    ["css3", "CSS", "#1572b6"], ["vite", "Vite", "#646cff"], ["tailwindcss", "Tailwind", "#0891b2"], ["nodedotjs", "Node.js", "#4c8a3f"], ["express", "Express", "#000000"]
+  ] },
+  { grupo: "Lenguajes y datos", items: [
+    ["javascript", "JavaScript", "#b89b00"], ["typescript", "TypeScript", "#3178c6"], ["python", "Python", "#3776ab"], ["matplotlib", "Matplotlib", "#11557c"],
+    ["sql", "SQL", "#5b4a8a"], ["postgresql", "PostgreSQL", "#4169e1"], ["mongodb", "MongoDB", "#3f8f3c"], ["firebase", "Firebase", "#e08600"]
+  ] },
+  { grupo: "Diseño y trabajo", items: [
+    ["git", "Git", "#f05032"], ["github", "GitHub", "#181717"], ["figma", "Figma", "#f24e1e"], ["docker", "Docker", "#2496ed"],
+    ["vercel", "Vercel", "#000000"], ["render", "Render", "#12a585"], ["prototipado3d", "Prototipado 3D", "#8a6a24"], ["scamper", "SCAMPER", "#8a6a24"]
+  ] }
+];
+
 const SALAS = [
   {
     id: "principal",
