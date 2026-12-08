@@ -22,12 +22,15 @@
 
   <main>
     <section class="entrada">
-      <h1>Bienvenido<br>al museo</h1>
+      <h1><span class="linea"><span>Bienvenido</span></span> <span class="linea"><span>al museo</span></span></h1>
       <p>Soy Vicente Garín, estudio Ingeniería Civil en Informática en la Universidad de Los Lagos, Chiloé. Cada cuadro es un trabajo que he construido.</p>
     </section>
 
     <section id="sala" aria-label="Salas del museo">
-      <div class="salas" role="group" aria-label="Elegir sala"></div>
+      <div class="cabecera-sala">
+        <div class="salas" role="group" aria-label="Elegir sala"></div>
+        <button type="button" class="luces" aria-pressed="false"><span class="ampolleta" aria-hidden="true"></span><span class="luces-texto">Apagar las luces</span></button>
+      </div>
       <p class="sala-texto"></p>
       <div class="pared">
         <div class="fila" tabindex="0" aria-label="Cuadros. Usa las flechas para recorrerlos."></div>
@@ -36,7 +39,7 @@
         <button type="button" data-paso="-1" aria-label="Cuadro anterior">←</button>
         <button type="button" data-paso="1" aria-label="Cuadro siguiente">→</button>
       </div>
-      <div class="piso" aria-hidden="true"><div class="banca"><i></i><i></i></div></div>
+      <div class="piso" aria-hidden="true"><img class="banca" src="img/banca.svg" alt="" width="640" height="230"></div>
     </section>
   </main>
 
@@ -51,6 +54,7 @@
     <button type="button" class="cerrar" aria-label="Cerrar ficha">×</button>
     <div class="ficha-obra"></div>
     <div class="ficha-datos">
+      <img class="ficha-logo" alt="" width="64" height="64" hidden>
       <h3 id="ficha-titulo"></h3>
       <p class="ficha-tipo"></p>
       <p class="ficha-texto"></p>

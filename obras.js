@@ -22,7 +22,7 @@ const SALAS = [
         repo: "https://github.com/Vikktor93/BetaQR"
       },
       {
-        titulo: "SeñaCampus", anio: 2026, imagen: "img/senacampus.jpg", forma: "vertical",
+        titulo: "SeñaCampus", anio: 2026, imagen: "img/senacampus.jpg", forma: "vertical", logo: "img/logo-senacampus.svg",
         tipo: "Aplicación móvil · Autoría propia",
         tecnica: "React Native, Expo, Express, MongoDB, Firebase",
         texto: "Apoyo para estudiantes sordos o hipoacúsicos: escucha la clase y la muestra con subtítulos y Lengua de Señas Chilena, organizada por asignatura. No reemplaza a un intérprete.",

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="640" height="230">
+  <defs>
+    <linearGradient id="tapa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a4a2a"/><stop offset=".55" stop-color="#b37a49"/><stop offset="1" stop-color="#94602f"/>
+    </linearGradient>
+    <linearGradient id="canto" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d39a63"/><stop offset=".12" stop-color="#84522c"/><stop offset="1" stop-color="#3f2413"/>
+    </linearGradient>
+    <linearGradient id="pata" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b2212"/><stop offset=".35" stop-color="#8d5a31"/><stop offset="1" stop-color="#40261400" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#170c06"/><stop offset="1" stop-color="#4a2c18"/>
+    </linearGradient>
+    <linearGradient id="reflejo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a3519" stop-opacity=".28"/><stop offset="1" stop-color="#5a3519" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="veta" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".007 .22" numOctaves="4" seed="8"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .16  0 0 0 0 .07  0 0 0 0 .02  2.6 0 0 0 -1.05"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode/></feMerge>
+    </filter>
+    <filter id="desenfoque" x="-40%" y="-200%" width="180%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="contacto" x="-100%" y="-200%" width="300%" height="500%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  </defs>
+
+  <!-- sombra en el piso -->
+  <ellipse cx="326" cy="178" rx="290" ry="17" fill="#000" opacity=".26" filter="url(#desenfoque)"/>
+  <g fill="#000" opacity=".5" filter="url(#contacto)">
+    <ellipse cx="70" cy="192" rx="24" ry="5"/><ellipse cx="570" cy="192" rx="24" ry="5"/>
+    <ellipse cx="109" cy="160" rx="16" ry="3"/><ellipse cx="531" cy="160" rx="16" ry="3"/>
+  </g>
+  <!-- reflejo de las patas en el piso encerado -->
+  <path d="M54 192H86L82 228H58ZM554 192H586L582 228H558Z" fill="url(#reflejo)"/>
+
+  <!-- patas y travesaño de atrás -->
+  <path d="M96 66H122L118 160H101ZM518 66H544L539 160H522Z" fill="url(#fondo)"/>
+  <path d="M116 126H524V136H116Z" fill="url(#fondo)"/>
+
+  <!-- tapa de tablones vista en perspectiva -->
+  <path d="M62 30H578L622 74H18Z" fill="url(#tapa)" filter="url(#veta)"/>
+  <g stroke="#3a2011" stroke-width="2.2" opacity=".75">
+    <path d="M52 40H588M39 53H601"/>
+  </g>
+  <g stroke="#e6b27c" stroke-width="1" opacity=".5">
+    <path d="M50 42H590M37 55H603M63 31H577"/>
+  </g>
+  <path d="M150 34L420 33L330 72L90 73Z" fill="#fff" opacity=".09"/>
+
+  <!-- canto delantero -->
+  <path d="M18 74H622V97Q622 101 618 101H22Q18 101 18 97Z" fill="url(#canto)" filter="url(#veta)"/>
+  <path d="M19 75H621" stroke="#f0c18d" stroke-width="1.6" opacity=".8"/>
+
+  <!-- patas delanteras -->
+  <path d="M52 101H90L83 192H57ZM550 101H588L583 192H557Z" fill="#6d4223" filter="url(#veta)"/>
+  <path d="M52 101H90L83 192H57ZM550 101H588L583 192H557Z" fill="url(#pata)" opacity=".7"/>
+  <path d="M52 101H90V108H52ZM550 101H588V108H550Z" fill="#000" opacity=".4"/>
+  <path d="M90 101H128L90 122ZM550 101H512L550 122Z" fill="#4b2c17"/>
+</svg>
